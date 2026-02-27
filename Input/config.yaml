@@ -1,0 +1,151 @@
+General: 
+  nTimesteps: 24 #24 # number of timesteps per representative day
+  nReprDays: 2 # days
+  nDays: 365 # days
+  nYears: 3 # years
+  totConsumers: 1000000 # 1 million consumers
+  totConsumersaggegation: 1
+  risk: YES #YES or NO, if YES, risk aversion parameters will be used 
+  CfD_market_active: NO # YES or NO, if YES, CfD market will be included
+  Pool_market_active: NO # YES or NO, if YES, PPA market will be included
+  AO_market_active: NO # YES or NO, if YES, PPA market will be included
+  gamma: 0.9
+  beta: 0.333
+  λ_AO: 100.0 #AO strike price is set exogenously
+
+
+ADMM:
+ rho_EOM: 0.1  # rho ADMM penalty term, EOM
+ rho_CfD: 0.1  # rho ADMM penalty term, CfD 
+ rho_AO: 0.1  # rho ADMM penalty term, AO   
+ max_iter: 5000 # maximum number of iterations (increase if sum(g) vs demand still differs line-by-line)
+ dual_step_scale: 0.01 # price step size: 0.01=conservative, use 1.0 for standard ADMM / faster convergence
+ epsilon_EOM: 0.01 # stopping: primal and dual residual <= this (GWh). Tighter = better balance sum(g)=D per timestep.
+ epsilon_CfD: 0.1 # stopping criterion - tolerance on "accuracy" with which the coupling constraints are satisfied. Applied to dual and primal residuals.
+ epsilon_AO: 0.01 # stopping criterion - tolerance on "accuracy" with which the coupling constraints are satisfied. Applied to dual and primal residuals.
+ CircularBufferSize: 10 # number of iterations for which data will be retained, should be at least 2 and less than max_iter
+
+EOM: 
+  parameter_A: 1 # dummy, not used 
+
+Consumers: # Set of representative consumers
+  TypeA:
+   Share: 0.25 # Share of consumers in overall consumer mix
+   PV_cap_max: 0.000003 # GWp (was MWp)
+   Storage_cap_max: 0.000005 # GWh (was MWh)
+   D: "CONS_LOW" # Demand timeseries that needs to be picked up
+   PV_AF: "SOLAR_SOUTH" # AF solar timeseries that needs to be picked up
+   PV_inst: 300 # million €/GW
+   PV_inv_inst:  50 # million €/GW
+   Bat_inst: 400 # million €/GW
+   Bat_inv_inst: 150 # million €/GW
+   EC: 0.9215 #0.95*0.97
+   ED: 0.9215 #0.95*0.97
+   Decay: 0.9999 # Hourly decay
+   i: 10.0
+   share_ela: 0.2 # Share of elastic demand in overall demand
+   VOLL: 0.5 # Value of lost load in million €/GWh 
+   wwith: 0.0001 # Withdrawal capacity limit in GW (was MW)
+   winj: 0.0001 # Injection capacity limit in GW (was MW)\
+   gamma: 0.95 #0.95 # weight of risk measure
+   beta: 0.666 # risk aversion parametrization
+
+  TypeB: 
+   Share: 0.5  # Share of consumers in overall consumer mix
+   PV_cap_max: 0.000005 # GWp (was MWp)
+   Storage_cap_max: 0.000005 # GWh (was MWh)
+   D: "CONS_HIGH" # Timeseries that needs to be picked up
+   PV_AF: "SOLAR_WEST" # AF solar timeseries that needs to be picked up
+   PV_inst: 300 # million €/GW
+   PV_inv_inst:  50 # million €/GW
+   Bat_inst: 400 # million €/GW
+   Bat_inv_inst: 150 # million €/GW
+   EC: 0.9215 #0.95*0.97
+   ED: 0.9215 #0.95*0.97
+   Decay: 0.9999 # Hourly decay
+   i: 10.0
+   share_ela: 0.2 # Share of elastic demand in overall demand
+   VOLL: 0.5 # Value of lost load in million €/GWh 
+   wwith: 0.0001 # Withdrawal capacity limit in GW (was MW)
+   winj: 0.0001 # Injection capacity limit in GW (was MW)
+   gamma: 0.95 #0.95 # weight of risk measure
+   beta: 0.666 # risk aversion parametrization
+
+  TypeC: 
+   Share: 0.25  # Share of consumers in overall consumer mix
+   PV_cap_max: 0.00001 # GWp (was MWp)
+   Storage_cap_max: 0.000005 # GWh (was MWh)
+   D: "CONS_HIGH" # Timeseries that needs to be picked up
+   PV_AF: "SOLAR_WEST" # AF solar timeseries that needs to be picked up
+   PV_inst: 300 # million €/GW
+   PV_inv_inst:  50 # million €/GW
+   Bat_inst: 400 # million €/GW
+   Bat_inv_inst: 150 # million €/GW
+   EC: 0.9215 #0.95*0.97
+   ED: 0.9215 #0.95*0.97
+   Decay: 0.9999 # Hourly decay
+   i: 10.0
+   share_ela: 0.2 # Share of elastic demand in overall demand
+   VOLL: 0.5 # Value of lost load in million €/GWh  
+   wwith: 0.0001 # Withdrawal capacity limit in GW (was MW)
+   winj: 0.0001 # Injection capacity limit in GW (was MW)
+   gamma: 0.95 #0.95 # weight of risk measure
+   beta: 0.666 # risk aversion parametrization
+
+Generators:
+  Baseload:
+    a: 0.0 #0.002
+    b: "Base_linear"
+    C: 5.0
+    IC: 900
+    i: 5
+    CfD: NO
+    AO: YES
+    gamma: 0.95 # weight of risk measure
+    beta: 0.666 # risk aversion parametrization
+
+  MidMerit:
+    a: 0.0 #0.006
+    b: "Mid_linear"
+    C: 5.0
+    IC: 700
+    i: 5.0
+    CfD: NO
+    AO: YES
+    gamma: 0.95 # weight of risk measure
+    beta: 0.666 # risk aversion parametrization
+
+  Peak:
+    a: 0.0 #0.015
+    b: "Peak_linear"
+    C: 5.0
+    IC: 400
+    i: 5
+    CfD: NO
+    AO: YES
+    gamma: 0.95 # weight of risk measure
+    beta: 0.666 # risk aversion parametrization
+
+  WindOnshore:
+    a: 0.0
+    b: 0.0
+    C: 5.0
+    IC: 3000
+    i: 5
+    AF: "WIND_ONSHORE"
+    CfD: YES
+    AO: NO
+    gamma: 0.95
+    beta: 0.666
+
+  SolarCommercial:
+    a: 0.0
+    b: 0.0
+    C: 5.0
+    IC: 500
+    i: 5
+    AF: "SOLAR_SOUTH"
+    CfD: YES
+    AO: NO
+    gamma: 0.95
+    beta: 0.666

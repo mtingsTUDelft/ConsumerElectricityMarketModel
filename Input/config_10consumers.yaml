@@ -1,0 +1,300 @@
+# Config for 10 consumers with Cons_1..Cons_10 demand profiles and Solar_East_West / Solar_South PV profiles.
+# Use with clustered representative days (resulting_profiles has Cons_1..Cons_10, Solar_East_West, Solar_South).
+# PV_AF assigned randomly per consumer (SOLAR_SOUTH or SOLAR_WEST).
+
+General:
+  nTimesteps: 24
+  nReprDays: 8
+  nDays: 365
+  nYears: 3
+  totConsumers: 1000000
+  totConsumersaggegation: 1
+  risk: NO
+  CfD_market_active: NO
+  Pool_market_active: NO
+  AO_market_active: NO
+  gamma: 0.5
+  beta: 0.333
+  λ_AO: 0.2
+
+ADMM:
+  rho_EOM: 1
+  rho_CfD: 0.1
+  rho_AO: 0.1
+  max_iter: 2000
+  epsilon_EOM: 0.1
+  epsilon_CfD: 0.1
+  epsilon_AO: 0.1
+  CircularBufferSize: 10
+
+EOM:
+  parameter_A: 1
+
+Consumers:
+  TypeA:
+    Share: 0.08
+    PV_cap_max: 0 #0.000003
+    Storage_cap_max: 0 #0.000005
+    D: "Cons_1"
+    PV_AF: "SOLAR_SOUTH"
+    PV_inst: 300
+    PV_inv_inst: 50
+    Bat_inst: 400
+    Bat_inv_inst: 150
+    EC: 0.9215
+    ED: 0.9215
+    Decay: 0.9999
+    i: 10.0
+    share_ela: 0.2
+    VOLL: 3
+    wwith: 0.0001
+    winj: 0.0001
+    gamma: 0.5
+    beta: 0.666
+
+  TypeB:
+    Share: 0.12
+    PV_cap_max: 0 #0.000004
+    Storage_cap_max: 0 #0.000005
+    D: "Cons_2"
+    PV_AF: "SOLAR_WEST"
+    PV_inst: 300
+    PV_inv_inst: 50
+    Bat_inst: 400
+    Bat_inv_inst: 150
+    EC: 0.9215
+    ED: 0.9215
+    Decay: 0.9999
+    i: 10.0
+    share_ela: 0.2
+    VOLL: 3
+    wwith: 0.0001
+    winj: 0.0001
+    gamma: 0.5
+    beta: 0.666
+
+  TypeC:
+    Share: 0.10
+    PV_cap_max: 0 #0.000005
+    Storage_cap_max: 0 #0.000005
+    D: "Cons_3"
+    PV_AF: "SOLAR_SOUTH"
+    PV_inst: 300
+    PV_inv_inst: 50
+    Bat_inst: 400
+    Bat_inv_inst: 150
+    EC: 0.9215
+    ED: 0.9215
+    Decay: 0.9999
+    i: 10.0
+    share_ela: 0.2
+    VOLL: 3
+    wwith: 0.0001
+    winj: 0.0001
+    gamma: 0.5
+    beta: 0.666
+
+  TypeD:
+    Share: 0.09
+    PV_cap_max: 0 #0.000004
+    Storage_cap_max: 0 #0.000006
+    D: "Cons_4"
+    PV_AF: "SOLAR_WEST"
+    PV_inst: 300
+    PV_inv_inst: 50
+    Bat_inst: 400
+    Bat_inv_inst: 150
+    EC: 0.9215
+    ED: 0.9215
+    Decay: 0.9999
+    i: 10.0
+    share_ela: 0.2
+    VOLL: 3
+    wwith: 0.0001
+    winj: 0.0001
+    gamma: 0.5
+    beta: 0.666
+
+  TypeE:
+    Share: 0.11
+    PV_cap_max: 0 #0.000003
+    Storage_cap_max: 0 #0.000005
+    D: "Cons_5"
+    PV_AF: "SOLAR_SOUTH"
+    PV_inst: 300
+    PV_inv_inst: 50
+    Bat_inst: 400
+    Bat_inv_inst: 150
+    EC: 0.9215
+    ED: 0.9215
+    Decay: 0.9999
+    i: 10.0
+    share_ela: 0.2
+    VOLL: 3
+    wwith: 0.0001
+    winj: 0.0001
+    gamma: 0.5
+    beta: 0.666
+
+  TypeF:
+    Share: 0.10
+    PV_cap_max: 0 #0.000006
+    Storage_cap_max: 0 #0.000005
+    D: "Cons_6"
+    PV_AF: "SOLAR_WEST"
+    PV_inst: 300
+    PV_inv_inst: 50
+    Bat_inst: 400
+    Bat_inv_inst: 150
+    EC: 0.9215
+    ED: 0.9215
+    Decay: 0.9999
+    i: 10.0
+    share_ela: 0.2
+    VOLL: 3
+    wwith: 0.0001
+    winj: 0.0001
+    gamma: 0.5
+    beta: 0.666
+
+  TypeG:
+    Share: 0.09
+    PV_cap_max: 0 #0.0000005
+    Storage_cap_max: 0 #0.0000005
+    D: "Cons_7"
+    PV_AF: "SOLAR_SOUTH"
+    PV_inst: 300
+    PV_inv_inst: 50
+    Bat_inst: 400
+    Bat_inv_inst: 150
+    EC: 0.9215
+    ED: 0.9215
+    Decay: 0.9999
+    i: 10.0
+    share_ela: 0.2
+    VOLL: 3
+    wwith: 0.0001
+    winj: 0.0001
+    gamma: 0.5
+    beta: 0.666
+
+  TypeH:
+    Share: 0.11
+    PV_cap_max: 0 #0  .000004
+    Storage_cap_max: 0 #0.0000006
+    D: "Cons_8"
+    PV_AF: "SOLAR_WEST"
+    PV_inst: 300
+    PV_inv_inst: 50
+    Bat_inst: 400
+    Bat_inv_inst: 150
+    EC: 0.9215
+    ED: 0.9215
+    Decay: 0.9999
+    i: 10.0
+    share_ela: 0.2
+    VOLL: 3
+    wwith: 0.0001
+    winj: 0.0001
+    gamma: 0.5
+    beta: 0.666
+
+  TypeI:
+    Share: 0.10
+    PV_cap_max: 0 #0.000003
+    Storage_cap_max: 0 #0.0000005
+    D: "Cons_9"
+    PV_AF: "SOLAR_SOUTH"
+    PV_inst: 300
+    PV_inv_inst: 50
+    Bat_inst: 400
+    Bat_inv_inst: 150
+    EC: 0.9215
+    ED: 0.9215
+    Decay: 0.9999
+    i: 10.0
+    share_ela: 0.2
+    VOLL: 3
+    wwith: 0.0001
+    winj: 0.0001
+    gamma: 0.5
+    beta: 0.666
+
+  TypeJ:
+    Share: 0.10
+    PV_cap_max: 0 #0.000005
+    Storage_cap_max: 0 #0.0000005
+    D: "Cons_10"
+    PV_AF: "SOLAR_WEST"
+    PV_inst: 300
+    PV_inv_inst: 50
+    Bat_inst: 400
+    Bat_inv_inst: 150
+    EC: 0.9215
+    ED: 0.9215
+    Decay: 0.9999
+    i: 10.0
+    share_ela: 0.2
+    VOLL: 3
+    wwith: 0.0001
+    winj: 0.0001
+    gamma: 0.5
+    beta: 0.666
+
+Generators:
+  Baseload:
+    a: 0.0
+    b: "Base_linear"
+    C: 15.0
+    IC: 1000
+    i: 5
+    CfD: NO
+    AO: YES
+    gamma: 0.5
+    beta: 0.666
+
+  MidMerit:
+    a: 0.0
+    b: "Mid_linear"
+    C: 15.0
+    IC: 700
+    i: 5
+    CfD: NO
+    AO: YES
+    gamma: 0.5
+    beta: 0.666
+
+  Peak:
+    a: 0.0
+    b: "Peak_linear"
+    C: 15.0
+    IC: 400
+    i: 5
+    CfD: NO
+    AO: YES
+    gamma: 0.5
+    beta: 0.666
+
+  WindOnshore:
+    a: 0.0
+    b: 0.0
+    C: 15.0
+    IC: 1500
+    i: 5
+    AF: "WIND_ONSHORE"
+    CfD: YES
+    AO: NO
+    gamma: 0.5
+    beta: 0.666
+
+  SolarCommercial:
+    a: 0.0
+    b: 0.0
+    C: 15.0
+    IC: 400
+    i: 5
+    AF: "SOLAR_SOUTH"
+    CfD: YES
+    AO: NO
+    gamma: 0.5
+    beta: 0.666

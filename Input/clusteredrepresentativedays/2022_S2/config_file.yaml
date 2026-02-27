@@ -1,0 +1,102 @@
+method:
+  options:
+    mandatory_periods: []
+    ordering_error:
+      ord_err_1:
+        weight: 0.0
+        function: "(x,y) -> sum(abs.( (sort(x) .- sort(y) )))"
+      ord_err_2:
+        weight: 1.0
+        function: "(x,y) -> sum((x .- y).^2)"
+    total_periods: 365
+    sampling_time: "Hour(1)"
+    representative_periods: 8
+    time_steps_per_period: 24
+  clustering:
+    intermediate_periods: []
+    type: "hierarchical"
+results:
+  save_results: true
+  duration_curve_plots:
+    line: "scatter"
+    marker: "cross"
+    filter: []
+  result_dir: "results\\2022_S2"
+  ordering_variable_heatmap_plot: false
+  create_plots: true
+base_dir: "C:\\Users\\mtings\\Coding\\makingmyrepresentativedays"
+time_series:
+  Cons_3:
+    weight: 1
+    value_column: "CONS_3"
+  output_column_order:
+    - "Load"
+    - "Wind_Onshore"
+    - "Wind_Offshore"
+    - "Solar_Commercial"
+    - "Solar_East_West"
+    - "Solar_South"
+    - "Cons_1"
+    - "Cons_2"
+    - "Cons_3"
+    - "Cons_4"
+    - "Cons_5"
+    - "Cons_6"
+    - "Cons_7"
+    - "Cons_8"
+    - "Cons_9"
+    - "Cons_10"
+  Cons_7:
+    weight: 1
+    value_column: "CONS_7"
+  Wind_Onshore:
+    weight: 1
+    value_column: "WIND_ONSHORE"
+  Cons_6:
+    weight: 1
+    value_column: "CONS_6"
+  Cons_10:
+    weight: 1
+    value_column: "CONS_10"
+  Cons_5:
+    weight: 1
+    value_column: "CONS_5"
+  Solar_Commercial:
+    weight: 1
+    value_column: "SOLAR_COMMERCIAL"
+  Cons_8:
+    weight: 1
+    value_column: "CONS_8"
+  default:
+    weight: 1
+    source: "timeseries_2022_S2.csv"
+    interpolation_type: "constant"
+    sampling_time: "Hour(1)"
+    csv_options:
+      delim: ";"
+      validate: false
+    timestamp: "times"
+  Cons_9:
+    weight: 1
+    value_column: "CONS_9"
+  Solar_East_West:
+    weight: 1
+    value_column: "SOLAR_EAST_West"
+  Cons_2:
+    weight: 1
+    value_column: "CONS_2"
+  Solar_South:
+    weight: 1
+    value_column: "SOLAR_SOUTH"
+  Load:
+    start: 1
+    value_column: "LOAD"
+  Cons_4:
+    weight: 1
+    value_column: "CONS_4"
+  Cons_1:
+    weight: 1
+    value_column: "CONS_1"
+  Wind_Offshore:
+    weight: 1
+    value_column: "WIND_OFFSHORE"
